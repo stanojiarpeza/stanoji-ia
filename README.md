@@ -75,4 +75,4 @@ Los comandos del servidor están en [`servidor/LEEME.md`](servidor/LEEME.md).
 
 ---
 
-Proyecto de **Stanoji Anols**, desarrollado con ayuda de Claude.
+Proyecto de **Stanoji Peña**, desarrollado con ayuda de Claude.
