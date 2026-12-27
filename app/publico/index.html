@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Stanoji IA</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23e13c8c' d='M0 0h8v8H0z'/><path fill='%23ffcd28' d='M3 1h2v1h1v1h1v2H6v1H5v1H3V6H2V5H1V3h1V2h1z'/></svg>">
+<style>
+:root{--fondo:#f1f3f7;--panel:#fff;--tinta:#191c3a;--suave:#5c6184;--linea:#d5d9e6;--fucsia:#c8246f;--fucsia2:#a5185a;--oro:#ffcd28;--noche:#12143a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fondo:#0e1030;--panel:#181b45;--tinta:#eef0fb;--suave:#a9afd4;--linea:#30356b;--fucsia:#d9317f;--fucsia2:#ee4b95;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.marca{font:700 20px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.chakana{width:24px;height:24px}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1240px;margin:auto;padding:18px 24px}
+.texto{background:none;border:0;padding:8px 4px;color:var(--suave);text-decoration:underline;text-underline-offset:3px}.texto:hover{color:var(--tinta)}
+main{max-width:1240px;margin:auto;padding:0 24px 80px}
+.taller{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:36px;align-items:start}
+.pantalla{background:var(--noche);border-radius:6px;aspect-ratio:1;position:relative;overflow:hidden;color:#fff}
+.pantalla video,.pantalla .previa{width:100%;height:100%;display:block;image-rendering:pixelated;object-fit:cover}
+.previa{position:relative}.previa img{position:absolute;image-rendering:pixelated}.previa .f{inset:0;width:100%;height:100%}.previa .p{width:37.5%;height:37.5%;left:31%;bottom:12.5%}
+.pie{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--suave);font-size:15px;min-height:46px}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}legend{font-weight:650;padding:0;margin-bottom:9px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{position:relative}.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;gap:8px;border:1.5px solid var(--linea);background:var(--panel);border-radius:6px;padding:9px 14px;min-height:44px}
+.op:hover span{border-color:var(--suave)}.op input:checked+span{border-color:var(--fucsia);box-shadow:inset 0 0 0 1.5px var(--fucsia)}.op input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
+.op img{image-rendering:pixelated;width:48px;height:48px}.per span{flex-direction:column;gap:2px;width:92px;padding:8px 4px;font-size:15px}.lug span{padding:6px 14px 6px 6px}.lug img{width:44px;height:44px;border-radius:3px}
+.frase{display:flex;gap:10px;border-top:1px solid var(--linea);padding-top:22px}
+input[type=text],input[type=password],select{background:var(--panel);border:1.5px solid var(--linea);border-radius:6px;padding:10px 14px;min-height:48px;width:100%}
+.frase input{flex:1;font-size:18px;min-width:0}
+.pri{background:var(--fucsia);color:#fff;border:0;border-radius:6px;padding:0 24px;min-height:48px;font-weight:650;white-space:nowrap}.pri:hover{background:var(--fucsia2)}.pri:disabled{opacity:.55;cursor:default}
+.sec{background:var(--panel);border:1.5px solid var(--linea);border-radius:6px;padding:0 16px;min-height:44px}.sec:hover{border-color:var(--suave)}.sec:disabled{opacity:.5;cursor:default}
+.ajustes{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}.ajustes label{font-size:14px;color:var(--suave);flex:1 1 220px}.ajustes label.corto{flex:0 1 130px}.ajustes select{color:var(--tinta);font-size:16px;margin-top:4px}
+.aviso{margin:12px 0 0;color:var(--fucsia2);min-height:24px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:52px 0 16px;flex-wrap:wrap;min-height:46px}h2{font-size:24px;line-height:1.2;margin:0}.cab div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 18px}
+.ficha{min-width:0}.toma{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;background:var(--noche);border-radius:5px;overflow:hidden;color:#fff}
+.toma video{width:100%;height:100%;display:block}.elegida .toma{box-shadow:0 0 0 4px var(--fucsia)}.num{position:absolute;top:8px;left:8px;background:var(--fucsia);color:#fff;border-radius:4px;min-width:28px;height:28px;display:grid;place-items:center;font-weight:700}
+.ficha p{margin:8px 0 0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.ficha small{color:var(--suave);font-size:13.5px}.ficha nav{display:flex;gap:14px}.ficha nav .texto,.pie .texto{font-size:14px;padding:6px 0;color:var(--suave)}
+.crea{display:grid;place-content:center;text-align:center;padding:16px;gap:12px;height:100%}.barra{height:8px;width:120px;background:#ffffff2b;margin:auto}.barra i{display:block;height:100%;background:var(--oro);transition:width .4s}
+.vacio{color:var(--suave);max-width:46ch}
+.puerta{min-height:100dvh;display:grid;place-content:center;padding:24px}.puerta form{width:min(360px,calc(100vw - 48px));display:grid;gap:14px}.puerta .marca{font-size:28px;margin-bottom:10px}.puerta .chakana{width:34px;height:34px}
+@media(max-width:820px){.taller{grid-template-columns:minmax(0,1fr);gap:20px}.pantalla{max-width:340px;margin:auto}.pie{max-width:340px;margin:10px auto 0}main,header{padding-left:16px;padding-right:16px}.frase{flex-direction:column}.per span{width:80px}.galeria{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ch" viewBox="0 0 8 8"><path fill="#e13c8c" d="M3 0h2v1h1v1h1v1h1v2H7v1H6v1H5v1H3V7H2V6H1V5H0V3h1V2h1V1h1z"/><path fill="#ffcd28" d="M3 3h2v2H3z"/></symbol></svg>
+<div class="puerta" id="puerta" hidden><form id="fEntrar"><div class="marca"><svg class="chakana"><use href="#ch"/></svg>Stanoji IA</div><label for="clave">Clave de acceso</label><input id="clave" type="password" autocomplete="current-password" required><button class="pri">Entrar</button><p class="aviso" id="avEntrar" role="alert"></p></form></div>
+<div id="app" hidden><header><div class="marca"><svg class="chakana"><use href="#ch"/></svg>Stanoji IA</div><button class="texto" id="salir">Salir</button></header>
+<main><section class="taller"><div><div class="pantalla" id="pantalla"></div><div class="pie" id="pie"></div></div>
+<form id="fCrear"><fieldset><legend>Personaje</legend><div class="ops per" id="oP"></div></fieldset><fieldset><legend>Acción</legend><div class="ops" id="oA"></div></fieldset><fieldset><legend>Lugar</legend><div class="ops lug" id="oL"></div></fieldset>
+<div class="frase"><input type="text" id="frase" maxlength="200" aria-label="Frase del video" autocomplete="off"><button class="pri" id="bCrear">Crear video</button></div>
+<div class="ajustes"><label>Modelo<select id="version"></select></label><label class="corto">Cuántos<select id="cantidad"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div><p class="aviso" id="aviso" role="alert"></p></form></section>
+<div class="cab"><h2>Tus videos</h2><div><span id="cuenta" hidden></span><button class="sec" id="bUnir" hidden>Unir en una escena</button><button class="sec" id="bElegir">Elegir para unir</button></div></div><div class="galeria" id="galeria"></div><p class="vacio" id="vacio" hidden>Aún no hay videos. Elige un personaje, una acción y un lugar, y pulsa Crear video.</p></main></div>
+<script>
+const $=i=>document.getElementById(i),el=(t,p={},...h)=>{const e=Object.assign(document.createElement(t),p);e.append(...h);return e};
+let V,O,sel={},eligiendo=false,elegidos=[],activo=null,espero=new Set,reloj,firma='',datos={videos:[],pendientes:[]};
+async function api(r,o={}){if(o.json){o.method='POST';o.body=JSON.stringify(o.json);o.headers={'Content-Type':'application/json'}}let x;try{x=await fetch('/api/'+r,o)}catch{throw Error('No hay conexión con el servidor. Inténtalo otra vez.')}
+ const d=await x.json().catch(()=>({}));if(x.status==401&&r!='entrar'){puerta();throw Error('')}if(!x.ok)throw Error(typeof d.detail=='string'?d.detail:'No se pudo completar. Inténtalo otra vez.');return d}
+function puerta(){clearTimeout(reloj);$('app').hidden=true;$('puerta').hidden=false;$('clave').focus()}
+$('fEntrar').onsubmit=async e=>{e.preventDefault();$('avEntrar').textContent='';try{await api('entrar',{json:{clave:$('clave').value}});$('clave').value='';iniciar()}catch(x){$('avEntrar').textContent=x.message}};
+$('salir').onclick=async()=>{await api('salir',{method:'POST'}).catch(()=>{});location.reload()};
+function opcion(g,v,...h){const i=el('input',{type:'radio',name:g,value:v,checked:sel[g]==v});i.onchange=()=>{sel[g]=v;escribir();previa()};return el('label',{className:'op'},i,el('span',{},...h))}
+function escribir(){const p=O.personajes.find(x=>x.id==sel.p);$('frase').value=`${p.articulo} ${p.nombre} ${sel.a} ${sel.l}`;$('aviso').textContent=''}
+function previa(){activo=null;const d=el('div',{className:'previa'},el('img',{className:'f',alt:'',src:O.lugares.find(x=>x.nombre==sel.l).imagen}),el('img',{className:'p',alt:'',style:`width:${O.proporcion*100}%;height:${O.proporcion*100}%;left:${50-O.proporcion*50}%`,src:O.personajes.find(x=>x.id==sel.p).imagen}));$('pantalla').replaceChildren(d);$('pie').replaceChildren('Vista de referencia. El video lo inventa el modelo.')}
+const limpio=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('frase').oninput=()=>{const t=limpio($('frase').value);let c=0;for(const[g,l]of[['p',O.personajes.map(x=>x.id)],['a',O.acciones],['l',O.lugares.map(x=>x.nombre)]]){const v=l.find(x=>t.includes(limpio(x)));if(v&&v!=sel[g]){sel[g]=v;c=1;document.querySelector(`input[name=${g}][value="${v}"]`).checked=true}}if(c)previa()};
+const bajar=v=>el('a',{className:'texto',href:`/api/videos/${v.id}.mp4?bajar=1`,textContent:'Descargar'});
+const nomV=i=>(V.versiones.find(x=>x.id==i)||{nombre:i}).nombre;
+function mostrar(v){activo=v.id;$('pantalla').replaceChildren(el('video',{src:`/api/videos/${v.id}.mp4`,autoplay:true,loop:true,muted:true,playsInline:true}));$('pie').replaceChildren(el('span',{textContent:v.frase}),bajar(v))}
+$('fCrear').onsubmit=async e=>{e.preventDefault();$('aviso').textContent='';$('bCrear').disabled=true;try{const r=await api('crear',{json:{frase:$('frase').value,version:$('version').value,cantidad:+$('cantidad').value}});r.ids.forEach(i=>espero.add(i));await refrescar()}catch(x){$('aviso').textContent=x.message}$('bCrear').disabled=false};
+function ficha(v){const n=elegidos.indexOf(v.id),t=el('button',{className:'toma',type:'button',ariaLabel:(eligiendo?'Elegir: ':'Ver: ')+v.frase},el('video',{src:`/api/videos/${v.id}.mp4#t=0.6`,muted:true,loop:true,playsInline:true,preload:'metadata'}));if(eligiendo)t.ariaPressed=n>=0;if(n>=0)t.append(el('span',{className:'num',textContent:n+1}));
+ const m=t.firstChild;t.onmouseenter=()=>m.play().catch(()=>{});t.onmouseleave=()=>m.pause();t.onclick=()=>{if(eligiendo){n>=0?elegidos.splice(n,1):elegidos.push(v.id);pintar(1)}else{mostrar(v);$('pantalla').scrollIntoView({behavior:'smooth',block:'center'})}};
+ const b=el('button',{className:'texto',type:'button',textContent:'Borrar'});b.onclick=async()=>{if(b.dataset.s!='1'){b.dataset.s='1';b.textContent='¿Seguro? Borrar';setTimeout(()=>{b.dataset.s='';b.textContent='Borrar'},4000);return}try{await api('videos/'+v.id,{method:'DELETE'});elegidos=elegidos.filter(x=>x!=v.id);if(activo==v.id)previa();await refrescar()}catch(x){$('aviso').textContent=x.message}};
+ return el('article',{className:'ficha'+(n>=0?' elegida':'')},t,el('p',{textContent:v.frase}),el('small',{textContent:`${v.tipo=='escena'?'Escena unida':nomV(v.version)} · ${String(v.duracion).replace('.',',')} s`}),el('nav',{},bajar(v),b))}
+function pintar(ya){const f=JSON.stringify([datos.videos.map(v=>v.id),datos.pendientes.map(p=>p.id+p.estado),eligiendo,elegidos]);if(ya||f!=firma){firma=f;$('galeria').replaceChildren(...datos.pendientes.map(p=>el('article',{className:'ficha'},el('div',{className:'toma'},el('div',{className:'crea',id:'t'+p.id},el('span',{textContent:p.estado=='error'?'No se pudo crear. Inténtalo otra vez.':p.estado=='espera'?'En espera':'Quitando ruido'}),el('div',{className:'barra',hidden:p.estado!='creando'},el('i')))),el('p',{textContent:p.frase}))),...datos.videos.map(ficha))}
+ for(const p of datos.pendientes){const i=document.querySelector(`#t${p.id} i`);if(i)i.style.width=p.avance*100+'%'}
+ $('vacio').hidden=datos.videos.length+datos.pendientes.length>0;$('bElegir').hidden=datos.videos.length<2;$('bElegir').textContent=eligiendo?'Cancelar':'Elegir para unir';$('bUnir').hidden=$('cuenta').hidden=!eligiendo;$('bUnir').disabled=elegidos.length<2;$('cuenta').textContent=elegidos.length?`${elegidos.length} en orden`:'Pulsa los videos en el orden que quieras'}
+async function refrescar(){clearTimeout(reloj);try{datos=await api('videos')}catch(x){if(x.message){$('aviso').textContent=x.message;reloj=setTimeout(refrescar,5000)}return}
+ for(const v of datos.videos)if(espero.delete(v.id))mostrar(v);pintar();if(datos.pendientes.length)reloj=setTimeout(refrescar,500)}
+$('bElegir').onclick=()=>{eligiendo=!eligiendo;elegidos=[];pintar(1)};
+$('bUnir').onclick=async()=>{$('bUnir').disabled=true;try{const r=await api('unir',{json:{ids:elegidos}});eligiendo=false;elegidos=[];espero.add(r.id);await refrescar();$('pantalla').scrollIntoView({block:'center'})}catch(x){$('aviso').textContent=x.message;pintar(1)}};
+function poner(){O=V.motores[V.versiones.find(v=>v.id==$('version').value).motor];if(!O.personajes.some(x=>x.id==sel.p))sel.p=O.personajes[0].id;if(!O.acciones.includes(sel.a))sel.a=O.acciones[0];if(!O.lugares.some(x=>x.nombre==sel.l))sel.l=O.lugares[0].nombre;
+ $('oP').replaceChildren(...O.personajes.map(x=>opcion('p',x.id,el('img',{src:x.imagen,alt:''}),x.nombre)));$('oA').replaceChildren(...O.acciones.map(x=>opcion('a',x,x)));$('oL').replaceChildren(...O.lugares.map(x=>opcion('l',x.nombre,el('img',{src:x.imagen,alt:''}),x.nombre)));escribir();previa()}
+$('version').onchange=poner;
+async function iniciar(){try{V=await api('opciones')}catch(x){if(x.message){puerta();$('avEntrar').textContent=x.message}return}$('puerta').hidden=true;$('app').hidden=false;sel={a:'salta',l:'en la nieve'};
+ $('version').replaceChildren(...V.versiones.map(v=>el('option',{value:v.id,textContent:`${v.nombre} (${v.detalle})`})));poner();await refrescar();if(datos.videos[0])mostrar(datos.videos[0])}
+iniciar();
+</script></body></html>

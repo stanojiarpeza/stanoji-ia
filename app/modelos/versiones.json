@@ -1,0 +1,20 @@
+[
+ {
+  "id": "v3",
+  "nombre": "Mini Veo 2 · versión final",
+  "detalle": "870 minutos de entrenamiento",
+  "motor": "2"
+ },
+ {
+  "id": "v2",
+  "nombre": "Mini Veo 2 · ronda 1",
+  "detalle": "150 minutos de entrenamiento",
+  "motor": "2"
+ },
+ {
+  "id": "v1",
+  "nombre": "Mini Veo 2 · primera prueba",
+  "detalle": "51 minutos de entrenamiento",
+  "motor": "2"
+ }
+]
