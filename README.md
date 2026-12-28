@@ -4,27 +4,27 @@ Un generador de **texto a video entrenado desde cero**, con su propia página we
 
 Escribes una frase como «un zorro salta de noche» y el modelo inventa el video a partir de puro ruido.
 
-![Videos creados por el modelo con frases que nunca vio](imagenes/nunca_vistas.webp)
+![Videos de Mini Veo 3 con frases que nunca vio](imagenes/nunca_vistas_3.webp)
 
-*Las 15 frases de arriba se apartaron antes de entrenar: el modelo nunca las vio y tuvo que combinar lo que aprendió por separado.*
+*Estas frases se apartaron antes de entrenar: el modelo nunca las vio y tuvo que combinar lo que aprendió por separado.*
 
-## Resultados de Mini Veo 2
+## Resultados
 
-| | |
-|---|---|
-| Parámetros | 6 millones |
-| Video | 16 cuadros de 32×32 píxeles |
-| Vocabulario | 5 personajes, 6 acciones y 4 lugares: 120 combinaciones |
-| Entrenamiento | 870 minutos en una GPU Tesla T4 gratuita |
-| Prueba con frases nunca vistas | **15 de 15** correctas |
+| | Mini Veo 2 | Mini Veo 3 |
+|---|---|---|
+| Parámetros | 6 millones | 14,5 millones |
+| Video | 16 cuadros de 32×32 píxeles | 16 cuadros de 64×64 píxeles |
+| Vocabulario | 5 personajes, 6 acciones, 4 lugares: 120 combinaciones | 8 personajes, 8 acciones, 6 lugares: 384 combinaciones |
+| Entrenamiento | 870 minutos en una GPU Tesla T4 | 16 horas en dos GPU Tesla T4, en dos sesiones |
+| Prueba con frases nunca vistas | **15 de 15** | **40 de 40** |
 
-Para la prueba, cada video generado se compara por programa con dibujos correctos de las 120 combinaciones y se revisa si el más parecido es el que se pidió.
+Para la prueba, cada video generado se compara por programa con 500 dibujos correctos de cada combinación y se revisa si el más parecido es el que se pidió. Las GPU son las gratuitas de Google Colab y Kaggle.
 
 ## Cómo funciona
 
 1. **Datos.** Un programa dibuja los videos de ejemplo con su frase.
 2. **Entrenamiento.** Se mezcla cada video con ruido y la red intenta recuperar el original (*flow matching*). El error ajusta sus parámetros.
-3. **Generación.** Se parte de ruido puro y la red lo limpia en 40 pasos, guiada por la frase (*classifier-free guidance*).
+3. **Generación.** Se parte de ruido puro y la red lo limpia en 24 a 40 pasos, guiada por la frase (*classifier-free guidance*).
 
 La red es un transformer de difusión: divide el video en bloques de espacio y tiempo, y los relaciona con las palabras mediante atención.
 
@@ -32,7 +32,8 @@ La red es un transformer de difusión: divide el video en bloques de espacio y t
 
 ![Página web de Stanoji IA](imagenes/pagina.png)
 
-- Acceso con clave, cola de trabajos y avance en vivo.
+- Acceso con clave y clave opcional de invitado, que solo ve sus propios videos.
+- Cola de trabajos y avance en vivo.
 - Galería para ver, descargar y borrar videos.
 - Unión de varias tomas en una sola escena.
 - Selector de modelo: cada versión muestra sus propios personajes, acciones y lugares.
@@ -66,11 +67,10 @@ Los comandos del servidor están en [`servidor/LEEME.md`](servidor/LEEME.md).
 
 - Hace dibujos pequeños, no video realista.
 - Solo entiende las palabras de su vocabulario.
-- Todavía deja algunas manchas alrededor de los personajes, sobre todo en la nieve.
+- Todavía deja algo de borrón en los movimientos rápidos, y al girar un personaje puede duplicarse por un instante.
 
 ## Próximos pasos
 
-- **Mini Veo 3** (entrenando): 64×64, 8 personajes, 8 acciones, 6 lugares y 14,5 millones de parámetros, con entrenamiento distribuido en 2 GPU.
 - **Mini Veo 4:** formato vertical, videos más largos y dos personajes por escena.
 
 ---
